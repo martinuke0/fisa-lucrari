@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": 1,
+      "name": "Popescu",
+      "phone": "07xx",
+      "stage": "Dosar",
+      "note": "cere CI",
+      "updated_at": "2026-04-15T09:30:00+00:00"
+    }
+  ]
+}
