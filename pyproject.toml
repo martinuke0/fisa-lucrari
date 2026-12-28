@@ -1,0 +1,12 @@
+[project]
+name = "fisa-lucrari"
+version = "0.1.0"
+description = "A phone-sized job list for a solar installer. SQLite, no account."
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.scripts]
+fisa-lucrari = "fisa_lucrari.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
