@@ -13,6 +13,18 @@ Dacă scrii o etapă care nu există, sau un număr care nu e în listă, progra
 Fișierul cu lucrările firmei nu se urcă în git. Rămâne la tine.
 Nu e o bază de date pentru că ai un singur fișier de copiat, citit și salvat, fără un serviciu de ținut în viață.
 
+## Cum îl arăți
+
+```bash
+PYTHONPATH=src python3 -m fisa_lucrari init --file /tmp/fisa-lucrari-demo.json
+PYTHONPATH=src python3 -m fisa_lucrari add --file /tmp/fisa-lucrari-demo.json --name Popescu --phone 07xx --stage Apel --note "cere CI"
+PYTHONPATH=src python3 -m fisa_lucrari list --file /tmp/fisa-lucrari-demo.json
+```
+
+Îi dai un fișier temporar, nu `examples/jobs.json`: init, apoi Popescu, 07xx, Apel, nota „cere CI”.
+Îți răspunde la add `{"id": 1}`; list îl arată pe Popescu, id 1, etapa Apel, nota „cere CI”.
+Firma editează fișierul de lucrări și etapele: Apel, Teren, Ofertă, Dosar, Montaj, Gata.
+
 ## Problem
 
 A small installer tracks jobs in their head, in WhatsApp, or in a spreadsheet nobody else can update. A database server is the wrong deploy: something has to stay running, and the file it writes is not something you open, read, and hand to the firm. When the laptop dies, the firm wants one file to copy back.
@@ -118,6 +130,8 @@ PYTHONPATH=src python3 -m fisa_lucrari list --file examples/jobs.json
 ```
 
 ## Deploy
+
+Deploying for a paying client needs a commercial license; evaluation and private edits are free. See LICENSE.
 
 The deploy is the file. Copy it to a laptop, a stick, or a backup disk. Open it in any editor. Nothing has to stay running between commands.
 
